@@ -1,0 +1,252 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SheGuard — Welcome &amp; Login</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'lavender-95': '#F7EDFF',
+        'lavender-90': '#EBDDFF',
+        'lavender-80': '#D3BBFF',
+        'soft-purple': '#8D51FA',
+        'pink-95': '#FFECEF',
+        'pink-90': '#FFD9E2',
+        'pink-80': '#FFB1C7',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#5300B7',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#6D28D9',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#B5005D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFD9E2',
+        'light-on-secondary-container': '#3F001C',
+        'light-tertiary': '#6000A6',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F0DBFF',
+        'light-on-tertiary-container': '#2C0051',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B20',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#DBD9E0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F3FA',
+        'light-surface-container': '#EFEDF4',
+        'light-surface-container-high': '#E9E7EE',
+        'light-surface-container-highest': '#E3E1E8',
+        'light-on-surface': '#1A1B20',
+        'light-surface-variant': '#E9DFF4',
+        'light-on-surface-variant': '#4A4455',
+        'light-outline': '#7B7486',
+        'light-outline-variant': '#CCC3D7',
+        'light-inverse-surface': '#2F3035',
+        'light-inverse-on-surface': '#F2F0F7',
+        'light-inverse-primary': '#D3BBFF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <main class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col gap-gutter-lg px-page-margin py-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Brand Row -->
+    <header class="flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-md bg-lavender-95 border border-lavender-80 overflow-hidden flex items-center justify-center">
+          <img src="images/image_1.png" alt="SheGuard logo" class="w-full h-full object-cover">
+        </div>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">SheGuard</span>
+      </div>
+      <div class="inline-flex items-center rounded-full bg-lavender-95 border border-lavender-80 p-0.5">
+        <button type="button" onclick="setLang(&#39;en&#39;)" id="lang-en" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary text-label-sm font-label transition-colors duration-state-change">EN</button>
+        <button type="button" onclick="setLang(&#39;te&#39;)" id="lang-te" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant text-label-sm font-label transition-colors duration-state-change">తెలుగు</button>
+      </div>
+    </header>
+
+    <!-- Arch Illustration Frame -->
+    <section class="w-full rounded-t-full rounded-b-xl bg-gradient-to-b from-lavender-95 to-pink-95 border border-lavender-80 p-gutter-md flex flex-col items-center overflow-hidden">
+      <img src="images/image_2.png" alt="Woman walking safely with AI voice protection" class="w-full h-44 object-cover rounded-t-full rounded-b-lg">
+    </section>
+
+    <!-- Headline & Mode Tabs -->
+    <section class="flex flex-col gap-gutter-xs text-center">
+      <h1 id="welcome-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">
+        Welcome back
+      </h1>
+      <p id="welcome-sub" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+        Sign in to access voice monitoring and trusted contacts.
+      </p>
+    </section>
+
+    <!-- Segmented Login / Sign Up Switch -->
+    <div class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded-full bg-lavender-95 border border-lavender-80">
+      <a href="#login" class="min-h-10 inline-flex items-center justify-center rounded-full bg-light-surface-container-lowest text-light-primary shadow-sm text-label-lg font-label" data-design-text-token="label-lg">
+        Log In
+      </a>
+      <a href="../registration/Registration.html" class="min-h-10 inline-flex items-center justify-center rounded-full text-light-on-surface-variant hover:text-light-primary text-label-lg font-label transition-colors duration-state-change" data-design-text-token="label-lg">
+        Sign Up
+      </a>
+    </div>
+
+    <!-- Login Card -->
+    <form class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+      <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Email address</span>
+        <div class="relative flex items-center">
+          <span aria-hidden="true" class="material-symbols-outlined absolute left-gutter-lg text-light-on-surface-variant text-title-md pointer-events-none">mail</span>
+          <input id="login-email" type="email" value="ananya.reddy@gmail.com" placeholder="you@example.com" inputmode="email" required class="w-full min-h-12 pl-11 pr-gutter-lg py-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-lavender-80 focus:outline-none">
+        </div>
+      </label>
+
+      <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Password</span>
+          <button type="button" onclick="toggleErrorDemo()" class="text-label-sm font-label text-light-primary hover:underline" data-design-text-token="label-sm">Forgot password?</button>
+        </div>
+        <div class="relative flex items-center">
+          <span aria-hidden="true" class="material-symbols-outlined absolute left-gutter-lg text-light-on-surface-variant text-title-md pointer-events-none">lock</span>
+          <input id="login-password" type="password" value="••••••••••" autocomplete="current-password" required class="w-full min-h-12 pl-11 pr-12 py-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-lavender-80 focus:outline-none">
+          <button type="button" onclick="togglePassword()" aria-label="Toggle password visibility" class="absolute right-gutter-md text-light-on-surface-variant hover:text-light-primary p-gutter-xs">
+            <span id="eye-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+          </button>
+        </div>
+      </label>
+
+      <!-- Inline Error State (hidden by default, toggleable) -->
+      <div id="login-error" hidden role="alert" class="rounded-md bg-light-error-container border border-light-error px-gutter-md py-gutter-sm flex items-center gap-gutter-sm text-light-on-error-container">
+        <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">error</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm">Password reset link requires an active backend connection in this prototype.</span>
+      </div>
+
+      <a href="../home-dashboard/HomeDashboard.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-12 px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary shadow-md hover:bg-light-primary-container transition-colors duration-state-change">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign In to SheGuard</span>
+      </a>
+    </form>
+
+    <!-- Bottom Sign Up Prompt -->
+    <p class="text-center text-body-md font-body text-light-on-surface-variant" data-design-text-token="body-md">
+      New to SheGuard?
+      <a href="../registration/Registration.html" class="font-label text-label-lg text-light-primary hover:underline ml-gutter-xs">Create an account</a>
+    </p>
+  </main>
+
+  <script>
+    function togglePassword() {
+      const inp = document.getElementById('login-password');
+      const icon = document.getElementById('eye-icon');
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        inp.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+    function toggleErrorDemo() {
+      const err = document.getElementById('login-error');
+      err.hidden = !err.hidden;
+    }
+    function setLang(lang) {
+      const enBtn = document.getElementById('lang-en');
+      const teBtn = document.getElementById('lang-te');
+      const title = document.getElementById('welcome-title');
+      const sub = document.getElementById('welcome-sub');
+      if (lang === 'te') {
+        teBtn.className = 'px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary text-label-sm font-label transition-colors duration-state-change';
+        enBtn.className = 'px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant text-label-sm font-label transition-colors duration-state-change';
+        title.textContent = 'తిరిగి స్వాగతం';
+        sub.textContent = 'వాయిస్ మానిటరింగ్ మరియు అత్యవసర కాంటాక్ట్‌ల కోసం సైన్ ఇన్ చేయండి.';
+      } else {
+        enBtn.className = 'px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary text-label-sm font-label transition-colors duration-state-change';
+        teBtn.className = 'px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant text-label-sm font-label transition-colors duration-state-change';
+        title.textContent = 'Welcome back';
+        sub.textContent = 'Sign in to access voice monitoring and trusted contacts.';
+      }
+    }
+  </script>
+
+
+</body></html>
